@@ -50,13 +50,13 @@ export const personalProfile: Profile = {
       {
         name: "Smarkia",
         status: "2022 - Actualmente",
-        description: "Actualmente trabajo en Smarkia. Una empresa de tecnología especializada en el sector de la energía. En ella me encargo del desarrollo y mantenimiento de la plataforma web.",
+        description: "Empresa de tecnología del sector de la energía. Desarrollo y mantengo su plataforma web.",
         tech: ["React", "Tailwind", "TypeScript", "Zod", "Zustand", "Vitest", "Storybook", "Tanstack", "Radix", "Java", "Quarkus"],
         methodologies: ["Kanban", "Sprints", "Agile", "Scrum"],
         responsibilities: [
           "Desarrollo y mantenimiento del CMS de Smarkia",
           "Implementar nuevas funcionalidades en la plataforma web",
-          "Colaborar con el equipo de diseño y desarrollo para crear experiencias de usuario excepcionales",
+          "Colaborar con el equipo de diseño y desarrollo",
           "Participar en reuniones de diseño y desarrollo con el equipo",
           "Ayuda en la creación del sistema de diseño"
         ]
@@ -64,20 +64,20 @@ export const personalProfile: Profile = {
       {
         name: "Dungeon Keeper",
         status: "2021 - 2022",
-        description: "Desarrollo de un videojuego web integrado con la blockchain WAX, enfocado en ofrecer una experiencia de juego fluida, dinámica y respaldada por tecnología descentralizada.",
+        description: "Desarrollo de un videojuego web integrado con la blockchain WAX.",
         tech: ["React", "TypeScript", "WebSockets", "Axios", "Node.js", "Express", "WAX Blockchain", "Canvas API", "Chart.js", "Tailwind"],
         methodologies: ["Agile", "Scrum", "Kanban"],
         responsibilities: [
           "Participación en el desarrollo full stack del videojuego, trabajando tanto en el frontend como en el backend.",
           "Implementación de la comunicación entre cliente y servidor mediante sockets y llamadas API.",
-          "Desarrollo de la interfaz de usuario, maquetación y estilos con CSS/SCSS, garantizando una experiencia visual coherente.",
-          "Indexación de datos y desarrollo de lógicas de cálculo para proporcionar una jugabilidad óptima.",
+          "Desarrollo de la interfaz de usuario, maquetación y estilos con CSS/SCSS.",
+          "Indexación de datos y desarrollo de lógicas de cálculo.",
           "Integración con blockchain WAX, contribuyendo a la lógica de smart assets y transacciones descentralizadas.",
           "Trabajo colaborativo bajo metodologías ágiles y control de versiones con Git."
         ]
       },
       {
-        name: "Business Applications Engineer – CDS, a Hewlett Packard Enterprise company",
+        name: "Business Applications Engineer en CDS, a Hewlett Packard Enterprise company",
         status: "2020 - 2021",
         description: "Garantizar el correcto funcionamiento y rendimiento de sistemas críticos mediante la detección de incidencias en bases de datos, análisis de causa raíz y programación de soluciones automatizadas.",
         tech: ["PL/SQL", "Bash", "Java", "PowerShell", "Linux"],

@@ -13,7 +13,7 @@ Mi web personal: quién soy, dónde he trabajado, lo que construyo por mi cuenta
 
 ## Modo IA
 
-La parte más curiosa es el [Modo IA](/ai): un chat donde puedes preguntar sobre mí y responde un modelo de Gemini a través de LangChain. El modelo recibe un prompt con mi perfil (experiencia, proyectos, intereses) y solo contesta preguntas sobre eso.
+El [Modo IA](/ai) es un chat donde puedes preguntar sobre mí. Responde un modelo de Gemini a través de LangChain. El modelo recibe un prompt con mi perfil (experiencia, proyectos, intereses) y solo contesta preguntas sobre eso.
 
 - La pregunta pasa por un endpoint de servidor en Vercel, así la clave de la API nunca llega al navegador.
 - Tiene un límite de preguntas por IP para evitar abusos.
