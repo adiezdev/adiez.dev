@@ -1,4 +1,5 @@
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
+import { getProjects } from "./projects";
 import { generateContextualPrompt, detectQuestionContext } from "./personalProfile";
 
 export function initializeLangChain(apiKey: string): ChatGoogleGenerativeAI {
@@ -20,7 +21,8 @@ export async function askPersonalQuestion(
   question: string,
 ): Promise<string> {
   try {
-    const contextualPrompt = generateContextualPrompt(detectQuestionContext(question));
+    const projects = (await getProjects()).map((p) => p.data);
+    const contextualPrompt = generateContextualPrompt(detectQuestionContext(question), projects);
     const response = await model.invoke(
       `${contextualPrompt}\n\nPregunta del usuario: ${question}`,
     );

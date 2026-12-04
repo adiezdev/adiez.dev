@@ -1,0 +1,136 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Chips from "../../components/ui/Chips.astro";
+import { STATUS_LABEL, getProjects, hasDetail, type Project } from "../../lib/projects";
+
+export const getStaticPaths = (async () => {
+  const projects = (await getProjects()).filter(hasDetail);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project } = Astro.props as { project: Project };
+const { name, description, tech, status, url, repo, cover } = project.data;
+const { Content } = await render(project);
+---
+
+<Layout title={`${name} · Proyectos`} description={description}>
+  <article class="project">
+    <a href="/proyectos" class="back">← Proyectos</a>
+
+    <header class="project-header">
+      <p class="project-status">{STATUS_LABEL[status]}</p>
+      <h1>{name}</h1>
+      <p class="project-description">{description}</p>
+      <Chips chips={tech} />
+      {
+        (url || repo) && (
+          <div class="project-links">
+            {url && (
+              <a class="button button-primary" href={url} target="_blank" rel="noopener noreferrer">
+                Visitar web ↗
+              </a>
+            )}
+            {repo && (
+              <a class="button" href={repo} target="_blank" rel="noopener noreferrer">
+                Ver código ↗
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    {cover && <Image src={cover} alt={`Captura de ${name}`} width={1020} class="cover" />}
+
+    <div class="project-content">
+      <Content />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .back:hover {
+    color: var(--text-primary);
+  }
+
+  .project-header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .project-status {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .project-description {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .project-links .button {
+    padding: 0.6rem 1.5rem;
+  }
+
+  .button-primary,
+  .button-primary:hover {
+    background-color: var(--accent);
+    color: var(--bg-primary);
+  }
+
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+  }
+
+  .project-content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .project-content :global(h2) {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+
+  .project-content :global(a) {
+    color: var(--accent-light);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .project-content :global(ul) {
+    padding-left: 1.5rem;
+  }
+
+  .project-content :global(li) {
+    margin-bottom: 0.5rem;
+  }
+</style>

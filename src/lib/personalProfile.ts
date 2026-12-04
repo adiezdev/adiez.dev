@@ -9,15 +9,6 @@ interface Work {
   responsibilities: string[];
 }
 
-interface Project {
-  name: string;
-  description: string;
-  tech: string[];
-  status: string;
-  url?: string;
-  responsibilities?: string[];
-}
-
 interface Profile {
   name: string;
   role: string;
@@ -31,7 +22,6 @@ interface Profile {
     works: Work[];
   };
   personal: { interests: string[]; personality: string[] };
-  projects: Project[];
   communication: { languages: string[]; style: string; topics: string[] };
 }
 
@@ -119,40 +109,6 @@ export const personalProfile: Profile = {
     ]
   },
 
-  // Proyectos y trabajos
-  projects: [
-    {
-      name: "Geopets",
-      description: "Mascotas pixel-art animadas en SVG y GIF, con editor para dibujar las tuyas en una cuadrícula de 13×9. SVG puro con animación CSS, sin dependencias.",
-      tech: ["Astro", "SVG", "CSS", "TypeScript"],
-      status: "Publicado",
-      url: "https://geopets.adiez.dev/"
-    },
-    {
-      name: "El Papón",
-      description: "Aplicación independiente de la Semana Santa leonesa",
-      tech: [
-        "React Native",
-        "TypeScript",
-        "Expo",
-        "Tailwind",
-        "Tanstack",
-        "Gist"
-      ],
-      status: "En desarrollo activo",
-      responsibilities: [
-        "Ser un papón",
-        "Ser un penca"
-      ]
-    },
-    {
-      name: "adiez.dev",
-      description: "Este portfolio: blog, experiencia y un chat con IA que responde sobre mí.",
-      tech: ["Astro", "TypeScript", "LangChain", "Gemini", "Vercel"],
-      status: "En desarrollo activo",
-      url: "https://adiez.dev/"
-    }
-  ],
 
   // Preferencias de comunicación
   communication: {
@@ -168,8 +124,17 @@ export const personalProfile: Profile = {
   }
 };
 
+// Lo justo de un proyecto para meterlo en el prompt (vienen de la colección `projects`)
+export interface ProjectSummary {
+  name: string;
+  description: string;
+  tech: string[];
+  url?: string;
+}
+
 // Prompt base para la IA personal
-export const personalPrompt = `
+export function buildPersonalPrompt(projects: ProjectSummary[]): string {
+  return `
 Eres un asistente de IA personal para ${personalProfile.name}.
 
 INFORMACIÓN SOBRE MÍ:
@@ -189,7 +154,7 @@ INTERESES PERSONALES:
 - Personalidad: ${personalProfile.personal.personality.join(', ')}
 
 PROYECTOS PERSONALES:
-${personalProfile.projects.map(p =>
+${projects.map(p =>
   `- ${p.name}: ${p.description} (${p.tech.join(', ')})${p.url ? ` — ${p.url}` : ''}`
 ).join('\n')}
 
@@ -212,10 +177,14 @@ REGLAS IMPORTANTES:
 
 ¿En qué puedo ayudarte sobre Alejandro?
 `;
+}
 
 // Función para generar prompts específicos basados en el contexto
-export function generateContextualPrompt(context: QuestionContext): string {
-  let contextualPrompt = personalPrompt;
+export function generateContextualPrompt(
+  context: QuestionContext,
+  projects: ProjectSummary[],
+): string {
+  let contextualPrompt = buildPersonalPrompt(projects);
 
   // Agregar contexto específico según el tipo de pregunta
   if (context === 'technical') {
@@ -253,7 +222,7 @@ CONTEXTO DE PROYECTOS:
 export function detectQuestionContext(question: string): QuestionContext {
   const technicalKeywords = ['desarrollo', 'programación', 'código', 'tecnología', 'react', 'javascript', 'css', 'html', 'astro', 'node'];
   const careerKeywords = ['trabajo', 'empleo', 'carrera', 'profesional', 'experiencia', 'empresa', 'contrato'];
-  const projectKeywords = ['proyecto', 'sitio web', 'adiez.dev', 'el papon', 'portfolio', 'trabajo personal'];
+  const projectKeywords = ['proyecto', 'geopets', 'sitio web', 'adiez.dev', 'el papon', 'portfolio', 'trabajo personal'];
 
   const lowerQuestion = question.toLowerCase();
 
