@@ -16,4 +16,21 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const projects = defineCollection({
+	loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
+	schema: ({ image }) =>
+		z.object({
+			name: z.string(),
+			description: z.string(),
+			tech: z.array(z.string()),
+			status: z.enum(['publicado', 'en-desarrollo', 'pausado', 'archivado']),
+			url: z.string().url().optional(),
+			repo: z.string().url().optional(),
+			cover: image().optional(),
+			// Los destacados salen también en el inicio
+			featured: z.boolean().default(false),
+			order: z.number().default(99),
+		}),
+});
+
+export const collections = { blog, projects };
