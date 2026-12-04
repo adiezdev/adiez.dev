@@ -9,7 +9,6 @@ import "../styles/ai-chat.css";
       <div class="message ai welcome-message">
         <div class="message-content">
           ¡Hola! Soy el Alejandro virtual. Pregúntame cualquier cosa sobre mí.
-          Aquí tienes algunas preguntas sugeridas para empezar:
         </div>
       </div>
     </div>
@@ -99,11 +98,11 @@ import "../styles/ai-chat.css";
         });
 
         const data: { answer?: string; error?: string } = await res.json();
-        const reply = data.answer || data.error || "Error desconocido.";
+        const reply = data.answer || data.error || "No he podido responder. Inténtalo de nuevo.";
         updateMessage(loadingId, reply, "ai");
       } catch (err) {
         console.error(err);
-        updateMessage(loadingId, "Error al conectar con el servidor.", "ai");
+        updateMessage(loadingId, "No he podido conectar con el servidor. Inténtalo de nuevo.", "ai");
       }
     });
   }

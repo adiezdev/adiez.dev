@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Chips from "../components/ui/Chips.astro";
 import Portfolio from "../components/Portfolio.astro";
-import { CONTACT_EMAIL, SITE_AUTHOR, SITE_DESCRIPTION, SOCIAL } from "../consts";
+import { CONTACT_EMAIL, SITE_AUTHOR, SOCIAL } from "../consts";
 import profilePic from "../assets/profile.jpg";
 import { personalProfile } from "../lib/personalProfile";
 ---
@@ -26,12 +26,11 @@ import { personalProfile } from "../lib/personalProfile";
 			<div class="hero-content">
 				<h1>{SITE_AUTHOR}</h1>
 				<p class="hero-role">{personalProfile.role}</p>
-				<p class="hero-description">{SITE_DESCRIPTION}</p>
 			</div>
 		</div>
 	</section>
 	<section class="buttons">
-		<a href="#Experiencia" class="button button-custom">Saber más</a>
+		<a href="#Experiencia" class="button button-custom">Ver experiencia</a>
 		<a href="/ai" class="button button-primary button-ai">Modo IA</a>
 	</section>
 	<section>
@@ -155,13 +154,6 @@ import { personalProfile } from "../lib/personalProfile";
 		font-size: 1.25rem;
 		font-weight: 700;
 		color: var(--text-primary);
-		margin: 0 0 1rem;
-	}
-
-	.hero-description {
-		font-size: 1.25rem;
-		color: var(--text-secondary);
-		max-width: 600px;
 		margin: 0;
 	}
 

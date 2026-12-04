@@ -17,6 +17,5 @@ Geopets es una colección de mascotas pixel-art que se mueven solas. Cada mascot
 
 ## Cómo está hecho
 
-- **SVG + animación CSS**: cada píxel es parte del SVG y el movimiento lo hace CSS, así que el resultado pesa muy poco y se ve nítido a cualquier tamaño.
-- **Sin dependencias**: nada de librerías de animación ni de canvas.
-- **Astro** para servir el sitio como páginas estáticas.
+- **SVG + animación CSS**: cada píxel es parte del SVG y el movimiento lo hace CSS, así que se ve nítido a cualquier tamaño.
+- **Astro** para el sitio.
